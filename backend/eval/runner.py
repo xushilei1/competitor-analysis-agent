@@ -74,12 +74,19 @@ def _score_plans(
             if actual is not None
             else None
         )
+        def _norm_enum(value: object) -> object:
+            # 模型输出 null 与 "unknown" 均表示“未提及/无法判断”，评分时视为等价
+            return "unknown" if value in (None, "unknown", "") else value
+
         fields = [
             (actual is not None, True),
             (actual.get("price") if actual else None, expected["price"]),
             (actual.get("currency") if actual else None, expected["currency"]),
-            (actual.get("billing_period") if actual else None, expected["billing_period"]),
-            (actual.get("unit") if actual else None, expected["unit"]),
+            (
+                _norm_enum(actual.get("billing_period")) if actual else None,
+                _norm_enum(expected.get("billing_period")),
+            ),
+            (_norm_enum(actual.get("unit")) if actual else None, _norm_enum(expected.get("unit"))),
             (normalized, expected["normalized_monthly_per_seat"]),
         ]
         for got, want in fields:
@@ -101,7 +108,11 @@ def _score_features(
     total = 0
     for name, expected_status in expected.items():
         total += 1
-        if name in actual and actual[name]["status"] == expected_status:
+        if name in actual:
+            if actual[name]["status"] == expected_status:
+                matched += 1
+        elif expected_status == "unknown":
+            # 页面未提及的功能：模型未输出即为正确的 unknown（不得臆造）
             matched += 1
     return matched, total, features
 

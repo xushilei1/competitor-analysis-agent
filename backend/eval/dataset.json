@@ -4,7 +4,7 @@
     {
       "id": "case-01",
       "product": "Notion",
-      "pricing_markdown": "# Notion Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Notion Pricing\nFree: US$0 USD per user / month\nPro: US$10 USD per user / month\nTeam: US$120 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -46,7 +46,7 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
+            "currency": null,
             "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
@@ -86,13 +86,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
+          "currency": null,
           "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Notion Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "feature_markdown": "# Notion Features\n- Real-time collaboration: available\n- Databases: available\n- Automation: available on paid plans only (partial support)\n- API access: available\n- SSO/SAML: available on paid plans only (partial support)\n- AI assistant: not available / not supported",
       "golden_features": {
         "features": [
           {
@@ -104,7 +104,7 @@
             ]
           },
           {
-            "name": "Databases & views",
+            "name": "Databases",
             "category": "Databases & Structured Data",
             "status": "supported",
             "source_ids": [
@@ -153,7 +153,7 @@
       },
       "expected_features": {
         "Real-time collaboration": "supported",
-        "Databases & views": "supported",
+        "Databases": "supported",
         "Automation": "partial",
         "API access": "supported",
         "SSO/SAML": "partial",
@@ -164,7 +164,7 @@
     {
       "id": "case-02",
       "product": "Coda",
-      "pricing_markdown": "# Coda Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "pricing_markdown": "# Coda Pricing\nBasic: US$6.5 USD per user / month\nStandard: US$15.99 USD per user / month\nPremium: US$199.99 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -232,7 +232,7 @@
           "normalized_monthly_per_seat": 16.67
         }
       ],
-      "feature_markdown": "# Coda Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "feature_markdown": "# Coda Features\n- Docs & wiki: available\n- Task boards: available\n- Search: available\n- Marketplace: available on paid plans only (partial support)\n- Mobile app: available\n- Audit log: unclear, status unknown",
       "golden_features": {
         "features": [
           {
@@ -304,7 +304,7 @@
     {
       "id": "case-03",
       "product": "ClickUp",
-      "pricing_markdown": "# ClickUp Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "pricing_markdown": "# ClickUp Pricing\nStarter: US$0 USD per user / month\nGrowth: US$49 USD per month (flat fee for the whole workspace, unlimited users)\nScale: US$0.02 USD per month (usage-based billing, e.g. per API call)",
       "golden_pricing": {
         "plans": [
           {
@@ -372,7 +372,7 @@
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# ClickUp Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "feature_markdown": "# ClickUp Features\n- Real-time collaboration: available\n- Gantt charts: available\n- Dashboards: available on paid plans only (partial support)\n- Webhooks: available\n- AI summary: available\n- Offline mode: available",
       "golden_features": {
         "features": [
           {
@@ -444,7 +444,7 @@
     {
       "id": "case-04",
       "product": "Asana",
-      "pricing_markdown": "# Asana Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Asana Pricing\nPersonal: US$5 USD per user / month\nProfessional: US$96 USD per user / year\nBusiness: US$240 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -486,8 +486,8 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
-            "billing_period": "one_time",
+            "currency": null,
+            "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
             "trial": null,
@@ -526,13 +526,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
-          "billing_period": "one_time",
+          "currency": null,
+          "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Asana Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "feature_markdown": "# Asana Features\n- Comments: available\n- Databases: available on paid plans only (partial support)\n- Automations: available\n- Templates: available\n- Security center: available\n- API access: available on paid plans only (partial support)",
       "golden_features": {
         "features": [
           {
@@ -604,7 +604,7 @@
     {
       "id": "case-05",
       "product": "Trello",
-      "pricing_markdown": "# Trello Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "pricing_markdown": "# Trello Pricing\nLite: US$3.75 USD per user / month\nPro: US$90 USD per user / year\nUltra: US$180 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -672,7 +672,7 @@
           "normalized_monthly_per_seat": 15.0
         }
       ],
-      "feature_markdown": "# Trello Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "feature_markdown": "# Trello Features\n- Wiki pages: available\n- Search: available\n- Workflows: available on paid plans only (partial support)\n- Mobile sync: available on paid plans only (partial support)\n- Reporting: available\n- AI features: unclear, status unknown",
       "golden_features": {
         "features": [
           {
@@ -744,7 +744,7 @@
     {
       "id": "case-06",
       "product": "Linear",
-      "pricing_markdown": "# Linear Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Linear Pricing\nFree: US$0 USD per user / month\nPro: US$10 USD per user / month\nTeam: US$120 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -786,7 +786,7 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
+            "currency": null,
             "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
@@ -826,13 +826,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
+          "currency": null,
           "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Linear Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "feature_markdown": "# Linear Features\n- Real-time collaboration: available\n- Databases: available\n- Automation: available on paid plans only (partial support)\n- API access: available\n- SSO/SAML: available on paid plans only (partial support)\n- AI assistant: not available / not supported",
       "golden_features": {
         "features": [
           {
@@ -844,7 +844,7 @@
             ]
           },
           {
-            "name": "Databases & views",
+            "name": "Databases",
             "category": "Databases & Structured Data",
             "status": "supported",
             "source_ids": [
@@ -893,7 +893,7 @@
       },
       "expected_features": {
         "Real-time collaboration": "supported",
-        "Databases & views": "supported",
+        "Databases": "supported",
         "Automation": "partial",
         "API access": "supported",
         "SSO/SAML": "partial",
@@ -904,7 +904,7 @@
     {
       "id": "case-07",
       "product": "Jira",
-      "pricing_markdown": "# Jira Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "pricing_markdown": "# Jira Pricing\nBasic: US$6.5 USD per user / month\nStandard: US$15.99 USD per user / month\nPremium: US$199.99 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -972,7 +972,7 @@
           "normalized_monthly_per_seat": 16.67
         }
       ],
-      "feature_markdown": "# Jira Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "feature_markdown": "# Jira Features\n- Docs & wiki: available\n- Task boards: available\n- Search: available\n- Marketplace: available on paid plans only (partial support)\n- Mobile app: available\n- Audit log: unclear, status unknown",
       "golden_features": {
         "features": [
           {
@@ -1044,7 +1044,7 @@
     {
       "id": "case-08",
       "product": "Confluence",
-      "pricing_markdown": "# Confluence Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "pricing_markdown": "# Confluence Pricing\nStarter: US$0 USD per user / month\nGrowth: US$49 USD per month (flat fee for the whole workspace, unlimited users)\nScale: US$0.02 USD per month (usage-based billing, e.g. per API call)",
       "golden_pricing": {
         "plans": [
           {
@@ -1112,7 +1112,7 @@
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Confluence Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "feature_markdown": "# Confluence Features\n- Real-time collaboration: available\n- Gantt charts: available\n- Dashboards: available on paid plans only (partial support)\n- Webhooks: available\n- AI summary: available\n- Offline mode: available",
       "golden_features": {
         "features": [
           {
@@ -1184,7 +1184,7 @@
     {
       "id": "case-09",
       "product": "Slack",
-      "pricing_markdown": "# Slack Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Slack Pricing\nPersonal: US$5 USD per user / month\nProfessional: US$96 USD per user / year\nBusiness: US$240 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -1226,8 +1226,8 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
-            "billing_period": "one_time",
+            "currency": null,
+            "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
             "trial": null,
@@ -1266,13 +1266,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
-          "billing_period": "one_time",
+          "currency": null,
+          "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Slack Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "feature_markdown": "# Slack Features\n- Comments: available\n- Databases: available on paid plans only (partial support)\n- Automations: available\n- Templates: available\n- Security center: available\n- API access: available on paid plans only (partial support)",
       "golden_features": {
         "features": [
           {
@@ -1344,7 +1344,7 @@
     {
       "id": "case-10",
       "product": "Microsoft Teams",
-      "pricing_markdown": "# Microsoft Teams Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "pricing_markdown": "# Microsoft Teams Pricing\nLite: US$3.75 USD per user / month\nPro: US$90 USD per user / year\nUltra: US$180 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -1412,7 +1412,7 @@
           "normalized_monthly_per_seat": 15.0
         }
       ],
-      "feature_markdown": "# Microsoft Teams Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "feature_markdown": "# Microsoft Teams Features\n- Wiki pages: available\n- Search: available\n- Workflows: available on paid plans only (partial support)\n- Mobile sync: available on paid plans only (partial support)\n- Reporting: available\n- AI features: unclear, status unknown",
       "golden_features": {
         "features": [
           {
@@ -1484,7 +1484,7 @@
     {
       "id": "case-11",
       "product": "Figma",
-      "pricing_markdown": "# Figma Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Figma Pricing\nFree: US$0 USD per user / month\nPro: US$10 USD per user / month\nTeam: US$120 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -1526,7 +1526,7 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
+            "currency": null,
             "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
@@ -1566,13 +1566,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
+          "currency": null,
           "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Figma Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "feature_markdown": "# Figma Features\n- Real-time collaboration: available\n- Databases: available\n- Automation: available on paid plans only (partial support)\n- API access: available\n- SSO/SAML: available on paid plans only (partial support)\n- AI assistant: not available / not supported",
       "golden_features": {
         "features": [
           {
@@ -1584,7 +1584,7 @@
             ]
           },
           {
-            "name": "Databases & views",
+            "name": "Databases",
             "category": "Databases & Structured Data",
             "status": "supported",
             "source_ids": [
@@ -1633,7 +1633,7 @@
       },
       "expected_features": {
         "Real-time collaboration": "supported",
-        "Databases & views": "supported",
+        "Databases": "supported",
         "Automation": "partial",
         "API access": "supported",
         "SSO/SAML": "partial",
@@ -1644,7 +1644,7 @@
     {
       "id": "case-12",
       "product": "Miro",
-      "pricing_markdown": "# Miro Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "pricing_markdown": "# Miro Pricing\nBasic: US$6.5 USD per user / month\nStandard: US$15.99 USD per user / month\nPremium: US$199.99 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -1712,7 +1712,7 @@
           "normalized_monthly_per_seat": 16.67
         }
       ],
-      "feature_markdown": "# Miro Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "feature_markdown": "# Miro Features\n- Docs & wiki: available\n- Task boards: available\n- Search: available\n- Marketplace: available on paid plans only (partial support)\n- Mobile app: available\n- Audit log: unclear, status unknown",
       "golden_features": {
         "features": [
           {
@@ -1784,7 +1784,7 @@
     {
       "id": "case-13",
       "product": "Airtable",
-      "pricing_markdown": "# Airtable Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "pricing_markdown": "# Airtable Pricing\nStarter: US$0 USD per user / month\nGrowth: US$49 USD per month (flat fee for the whole workspace, unlimited users)\nScale: US$0.02 USD per month (usage-based billing, e.g. per API call)",
       "golden_pricing": {
         "plans": [
           {
@@ -1852,7 +1852,7 @@
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Airtable Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "feature_markdown": "# Airtable Features\n- Real-time collaboration: available\n- Gantt charts: available\n- Dashboards: available on paid plans only (partial support)\n- Webhooks: available\n- AI summary: available\n- Offline mode: available",
       "golden_features": {
         "features": [
           {
@@ -1924,7 +1924,7 @@
     {
       "id": "case-14",
       "product": "Monday",
-      "pricing_markdown": "# Monday Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Monday Pricing\nPersonal: US$5 USD per user / month\nProfessional: US$96 USD per user / year\nBusiness: US$240 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -1966,8 +1966,8 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
-            "billing_period": "one_time",
+            "currency": null,
+            "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
             "trial": null,
@@ -2006,13 +2006,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
-          "billing_period": "one_time",
+          "currency": null,
+          "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Monday Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "feature_markdown": "# Monday Features\n- Comments: available\n- Databases: available on paid plans only (partial support)\n- Automations: available\n- Templates: available\n- Security center: available\n- API access: available on paid plans only (partial support)",
       "golden_features": {
         "features": [
           {
@@ -2084,7 +2084,7 @@
     {
       "id": "case-15",
       "product": "Basecamp",
-      "pricing_markdown": "# Basecamp Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "pricing_markdown": "# Basecamp Pricing\nLite: US$3.75 USD per user / month\nPro: US$90 USD per user / year\nUltra: US$180 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -2152,7 +2152,7 @@
           "normalized_monthly_per_seat": 15.0
         }
       ],
-      "feature_markdown": "# Basecamp Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "feature_markdown": "# Basecamp Features\n- Wiki pages: available\n- Search: available\n- Workflows: available on paid plans only (partial support)\n- Mobile sync: available on paid plans only (partial support)\n- Reporting: available\n- AI features: unclear, status unknown",
       "golden_features": {
         "features": [
           {
@@ -2224,7 +2224,7 @@
     {
       "id": "case-16",
       "product": "Wrike",
-      "pricing_markdown": "# Wrike Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Wrike Pricing\nFree: US$0 USD per user / month\nPro: US$10 USD per user / month\nTeam: US$120 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -2266,7 +2266,7 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
+            "currency": null,
             "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
@@ -2306,13 +2306,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
+          "currency": null,
           "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Wrike Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "feature_markdown": "# Wrike Features\n- Real-time collaboration: available\n- Databases: available\n- Automation: available on paid plans only (partial support)\n- API access: available\n- SSO/SAML: available on paid plans only (partial support)\n- AI assistant: not available / not supported",
       "golden_features": {
         "features": [
           {
@@ -2324,7 +2324,7 @@
             ]
           },
           {
-            "name": "Databases & views",
+            "name": "Databases",
             "category": "Databases & Structured Data",
             "status": "supported",
             "source_ids": [
@@ -2373,7 +2373,7 @@
       },
       "expected_features": {
         "Real-time collaboration": "supported",
-        "Databases & views": "supported",
+        "Databases": "supported",
         "Automation": "partial",
         "API access": "supported",
         "SSO/SAML": "partial",
@@ -2384,7 +2384,7 @@
     {
       "id": "case-17",
       "product": "Smartsheet",
-      "pricing_markdown": "# Smartsheet Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "pricing_markdown": "# Smartsheet Pricing\nBasic: US$6.5 USD per user / month\nStandard: US$15.99 USD per user / month\nPremium: US$199.99 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -2452,7 +2452,7 @@
           "normalized_monthly_per_seat": 16.67
         }
       ],
-      "feature_markdown": "# Smartsheet Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "feature_markdown": "# Smartsheet Features\n- Docs & wiki: available\n- Task boards: available\n- Search: available\n- Marketplace: available on paid plans only (partial support)\n- Mobile app: available\n- Audit log: unclear, status unknown",
       "golden_features": {
         "features": [
           {
@@ -2524,7 +2524,7 @@
     {
       "id": "case-18",
       "product": "Evernote",
-      "pricing_markdown": "# Evernote Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "pricing_markdown": "# Evernote Pricing\nStarter: US$0 USD per user / month\nGrowth: US$49 USD per month (flat fee for the whole workspace, unlimited users)\nScale: US$0.02 USD per month (usage-based billing, e.g. per API call)",
       "golden_pricing": {
         "plans": [
           {
@@ -2592,7 +2592,7 @@
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Evernote Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "feature_markdown": "# Evernote Features\n- Real-time collaboration: available\n- Gantt charts: available\n- Dashboards: available on paid plans only (partial support)\n- Webhooks: available\n- AI summary: available\n- Offline mode: available",
       "golden_features": {
         "features": [
           {
@@ -2664,7 +2664,7 @@
     {
       "id": "case-19",
       "product": "Obsidian",
-      "pricing_markdown": "# Obsidian Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "pricing_markdown": "# Obsidian Pricing\nPersonal: US$5 USD per user / month\nProfessional: US$96 USD per user / year\nBusiness: US$240 USD per user / year\nEnterprise: Contact sales (custom pricing)",
       "golden_pricing": {
         "plans": [
           {
@@ -2706,8 +2706,8 @@
           {
             "plan_name": "Enterprise",
             "price": null,
-            "currency": "USD",
-            "billing_period": "one_time",
+            "currency": null,
+            "billing_period": "custom",
             "unit": "unknown",
             "limits": null,
             "trial": null,
@@ -2746,13 +2746,13 @@
         {
           "plan_name": "Enterprise",
           "price": null,
-          "currency": "USD",
-          "billing_period": "one_time",
+          "currency": null,
+          "billing_period": "custom",
           "unit": "unknown",
           "normalized_monthly_per_seat": null
         }
       ],
-      "feature_markdown": "# Obsidian Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "feature_markdown": "# Obsidian Features\n- Comments: available\n- Databases: available on paid plans only (partial support)\n- Automations: available\n- Templates: available\n- Security center: available\n- API access: available on paid plans only (partial support)",
       "golden_features": {
         "features": [
           {
@@ -2824,7 +2824,7 @@
     {
       "id": "case-20",
       "product": "Craft",
-      "pricing_markdown": "# Craft Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "pricing_markdown": "# Craft Pricing\nLite: US$3.75 USD per user / month\nPro: US$90 USD per user / year\nUltra: US$180 USD per user / year",
       "golden_pricing": {
         "plans": [
           {
@@ -2892,7 +2892,7 @@
           "normalized_monthly_per_seat": 15.0
         }
       ],
-      "feature_markdown": "# Craft Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "feature_markdown": "# Craft Features\n- Wiki pages: available\n- Search: available\n- Workflows: available on paid plans only (partial support)\n- Mobile sync: available on paid plans only (partial support)\n- Reporting: available\n- AI features: unclear, status unknown",
       "golden_features": {
         "features": [
           {

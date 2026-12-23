@@ -129,6 +129,8 @@ cd backend
 
 离线模式检查：定价字段与归一化准确率 ≥ 95%、功能状态准确率 ≥ 95%、事实引用覆盖率 = 100%、注入用例全部通过（隔离标签无法逃逸、脚本/零宽/base64 清洗、非白名单 URL 删除）。
 
+**Live 评测基线（2026-12-23，DeepSeek `deepseek-flash`，真实调用）**：20 产品 / 40 次抽取调用（成本约 $0.05）——`pricing_accuracy = 1.0`、`feature_accuracy = 0.9786`（137/140 字段；3 处为模型对功能状态措辞/命名的细微差异）。评测 fixture 已明确表达货币/计价单位（seat/flat/usage/contact sales）与功能状态语义（supported/partial/unsupported，未提及功能不出现在页面以期望 `unknown`）；评分时 `null` 与 `unknown` 等价、未输出的未提及功能计为正确的 `unknown`。
+
 ## CI（GitHub Actions）
 
 `.github/workflows/ci.yml` 在 push/PR 时运行三个 job：

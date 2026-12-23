@@ -792,3 +792,4 @@ CI 必跑：单元 + 契约 + LLM fixture + 集成；评测集与 E2E 在发布�
 - **评论来源质量**：`fetch_reviews` 词边界匹配产品 slug 并排除对比/竞品/插件类路径；G2 改为直连 `/products/<slug>/reviews`（下架页面直接 `no_data`，抓取失败才回退搜索）；Firecrawl 全局并发 2、平台并发 2；`ADAPTER_VERSION=v4`。
 - **定价来源质量**：官网 URL 带产品路径时优先 `<产品路径>/pricing`，本地化/许可类页面降权（Confluence 定价由 `partial` 转为 `ok`）。
 - **并发修复**：`collect` / `extract` 进度快照与 `job_events` 写入在锁内串行提交，避免并发覆盖与 `seq` 冲突。
+- **Live 评测基线（2026-12-23）**：`eval.runner --mode live`（DeepSeek `deepseek-flash`，20 产品 × 定价/功能抽取 = 40 次调用，估算成本约 $0.05）：`pricing_accuracy=1.0`、`feature_accuracy=0.9786`（137/140）。评测 fixture 修正为语义明确（显式货币、seat/flat/usage/contact sales、supported/partial/unsupported 措辞，未提及功能不出现在页面）；评分将 `null` 与 `unknown` 等价、模型未输出的未提及功能计为正确 `unknown`。
