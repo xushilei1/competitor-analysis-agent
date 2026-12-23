@@ -1,0 +1,2965 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "case-01",
+      "product": "Notion",
+      "pricing_markdown": "# Notion Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Free",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": "10 users",
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 10,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Team",
+            "price": 120,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "custom",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Free",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Pro",
+          "price": 10,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10
+        },
+        {
+          "plan_name": "Team",
+          "price": 120,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "custom",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Notion Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "real-time collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases & views",
+            "category": "Databases & Structured Data",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automation",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "SSO/SAML",
+            "category": "Permissions & Security",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI assistant",
+            "category": "AI Features",
+            "status": "unsupported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Databases & views": "supported",
+        "Automation": "partial",
+        "API access": "supported",
+        "SSO/SAML": "partial",
+        "AI assistant": "unsupported",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-02",
+      "product": "Coda",
+      "pricing_markdown": "# Coda Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Basic",
+            "price": 6.5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Standard",
+            "price": 15.99,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Premium",
+            "price": 199.99,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Basic",
+          "price": 6.5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 6.5
+        },
+        {
+          "plan_name": "Standard",
+          "price": 15.99,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.99
+        },
+        {
+          "plan_name": "Premium",
+          "price": 199.99,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 16.67
+        }
+      ],
+      "feature_markdown": "# Coda Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Docs & wiki",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Task boards",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Marketplace",
+            "category": "Templates & Marketplace",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile app",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Audit log",
+            "category": "Permissions & Security",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Docs & wiki": "supported",
+        "Task boards": "supported",
+        "Search": "supported",
+        "Marketplace": "partial",
+        "Mobile app": "supported",
+        "Audit log": "unknown",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-03",
+      "product": "ClickUp",
+      "pricing_markdown": "# ClickUp Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Starter",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Growth",
+            "price": 49,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "flat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Scale",
+            "price": 0.02,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "usage",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Starter",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Growth",
+          "price": 49,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "flat",
+          "normalized_monthly_per_seat": null
+        },
+        {
+          "plan_name": "Scale",
+          "price": 0.02,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "usage",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# ClickUp Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "Real-time Collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Gantt charts",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Dashboards",
+            "category": "Analytics & Reporting",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Webhooks",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI summary",
+            "category": "AI Features",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "On-prem deployment",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Gantt charts": "supported",
+        "Dashboards": "partial",
+        "Webhooks": "supported",
+        "AI summary": "supported",
+        "Offline mode": "supported",
+        "On-prem deployment": "unknown"
+      }
+    },
+    {
+      "id": "case-04",
+      "product": "Asana",
+      "pricing_markdown": "# Asana Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Personal",
+            "price": 5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Professional",
+            "price": 96,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Business",
+            "price": 240,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "one_time",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Personal",
+          "price": 5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 5
+        },
+        {
+          "plan_name": "Professional",
+          "price": 96,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 8.0
+        },
+        {
+          "plan_name": "Business",
+          "price": 240,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 20.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "one_time",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Asana Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Comments",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases",
+            "category": "Databases & Structured Data",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automations",
+            "category": "Automation & Workflows",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Templates",
+            "category": "Templates & Marketplace",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Security center",
+            "category": "Permissions & Security",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Comments": "supported",
+        "Databases": "partial",
+        "Automations": "supported",
+        "Templates": "supported",
+        "Security center": "supported",
+        "API access": "partial",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-05",
+      "product": "Trello",
+      "pricing_markdown": "# Trello Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Lite",
+            "price": 3.75,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 90,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Ultra",
+            "price": 180,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Lite",
+          "price": 3.75,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 3.75
+        },
+        {
+          "plan_name": "Pro",
+          "price": 90,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 7.5
+        },
+        {
+          "plan_name": "Ultra",
+          "price": 180,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.0
+        }
+      ],
+      "feature_markdown": "# Trello Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Wiki pages",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Workflows",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile sync",
+            "category": "Platform, Mobile & Offline",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Reporting",
+            "category": "Analytics & Reporting",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI features",
+            "category": "AI Features",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Wiki pages": "supported",
+        "Search": "supported",
+        "Workflows": "partial",
+        "Mobile sync": "partial",
+        "Reporting": "supported",
+        "AI features": "unknown",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-06",
+      "product": "Linear",
+      "pricing_markdown": "# Linear Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Free",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": "10 users",
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 10,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Team",
+            "price": 120,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "custom",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Free",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Pro",
+          "price": 10,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10
+        },
+        {
+          "plan_name": "Team",
+          "price": 120,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "custom",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Linear Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "Real-time Collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases & views",
+            "category": "Databases & Structured Data",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automation",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "SSO/SAML",
+            "category": "Permissions & Security",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI assistant",
+            "category": "AI Features",
+            "status": "unsupported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Databases & views": "supported",
+        "Automation": "partial",
+        "API access": "supported",
+        "SSO/SAML": "partial",
+        "AI assistant": "unsupported",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-07",
+      "product": "Jira",
+      "pricing_markdown": "# Jira Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Basic",
+            "price": 6.5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Standard",
+            "price": 15.99,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Premium",
+            "price": 199.99,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Basic",
+          "price": 6.5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 6.5
+        },
+        {
+          "plan_name": "Standard",
+          "price": 15.99,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.99
+        },
+        {
+          "plan_name": "Premium",
+          "price": 199.99,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 16.67
+        }
+      ],
+      "feature_markdown": "# Jira Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Docs & wiki",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Task boards",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Marketplace",
+            "category": "Templates & Marketplace",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile app",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Audit log",
+            "category": "Permissions & Security",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Docs & wiki": "supported",
+        "Task boards": "supported",
+        "Search": "supported",
+        "Marketplace": "partial",
+        "Mobile app": "supported",
+        "Audit log": "unknown",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-08",
+      "product": "Confluence",
+      "pricing_markdown": "# Confluence Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Starter",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Growth",
+            "price": 49,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "flat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Scale",
+            "price": 0.02,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "usage",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Starter",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Growth",
+          "price": 49,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "flat",
+          "normalized_monthly_per_seat": null
+        },
+        {
+          "plan_name": "Scale",
+          "price": 0.02,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "usage",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Confluence Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "real-time collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Gantt charts",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Dashboards",
+            "category": "Analytics & Reporting",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Webhooks",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI summary",
+            "category": "AI Features",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "On-prem deployment",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Gantt charts": "supported",
+        "Dashboards": "partial",
+        "Webhooks": "supported",
+        "AI summary": "supported",
+        "Offline mode": "supported",
+        "On-prem deployment": "unknown"
+      }
+    },
+    {
+      "id": "case-09",
+      "product": "Slack",
+      "pricing_markdown": "# Slack Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Personal",
+            "price": 5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Professional",
+            "price": 96,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Business",
+            "price": 240,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "one_time",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Personal",
+          "price": 5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 5
+        },
+        {
+          "plan_name": "Professional",
+          "price": 96,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 8.0
+        },
+        {
+          "plan_name": "Business",
+          "price": 240,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 20.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "one_time",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Slack Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Comments",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases",
+            "category": "Databases & Structured Data",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automations",
+            "category": "Automation & Workflows",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Templates",
+            "category": "Templates & Marketplace",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Security center",
+            "category": "Permissions & Security",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Comments": "supported",
+        "Databases": "partial",
+        "Automations": "supported",
+        "Templates": "supported",
+        "Security center": "supported",
+        "API access": "partial",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-10",
+      "product": "Microsoft Teams",
+      "pricing_markdown": "# Microsoft Teams Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Lite",
+            "price": 3.75,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 90,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Ultra",
+            "price": 180,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Lite",
+          "price": 3.75,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 3.75
+        },
+        {
+          "plan_name": "Pro",
+          "price": 90,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 7.5
+        },
+        {
+          "plan_name": "Ultra",
+          "price": 180,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.0
+        }
+      ],
+      "feature_markdown": "# Microsoft Teams Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Wiki pages",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Workflows",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile sync",
+            "category": "Platform, Mobile & Offline",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Reporting",
+            "category": "Analytics & Reporting",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI features",
+            "category": "AI Features",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Wiki pages": "supported",
+        "Search": "supported",
+        "Workflows": "partial",
+        "Mobile sync": "partial",
+        "Reporting": "supported",
+        "AI features": "unknown",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-11",
+      "product": "Figma",
+      "pricing_markdown": "# Figma Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Free",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": "10 users",
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 10,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Team",
+            "price": 120,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "custom",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Free",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Pro",
+          "price": 10,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10
+        },
+        {
+          "plan_name": "Team",
+          "price": 120,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "custom",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Figma Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "Real-time Collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases & views",
+            "category": "Databases & Structured Data",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automation",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "SSO/SAML",
+            "category": "Permissions & Security",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI assistant",
+            "category": "AI Features",
+            "status": "unsupported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Databases & views": "supported",
+        "Automation": "partial",
+        "API access": "supported",
+        "SSO/SAML": "partial",
+        "AI assistant": "unsupported",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-12",
+      "product": "Miro",
+      "pricing_markdown": "# Miro Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Basic",
+            "price": 6.5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Standard",
+            "price": 15.99,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Premium",
+            "price": 199.99,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Basic",
+          "price": 6.5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 6.5
+        },
+        {
+          "plan_name": "Standard",
+          "price": 15.99,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.99
+        },
+        {
+          "plan_name": "Premium",
+          "price": 199.99,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 16.67
+        }
+      ],
+      "feature_markdown": "# Miro Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Docs & wiki",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Task boards",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Marketplace",
+            "category": "Templates & Marketplace",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile app",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Audit log",
+            "category": "Permissions & Security",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Docs & wiki": "supported",
+        "Task boards": "supported",
+        "Search": "supported",
+        "Marketplace": "partial",
+        "Mobile app": "supported",
+        "Audit log": "unknown",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-13",
+      "product": "Airtable",
+      "pricing_markdown": "# Airtable Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Starter",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Growth",
+            "price": 49,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "flat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Scale",
+            "price": 0.02,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "usage",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Starter",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Growth",
+          "price": 49,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "flat",
+          "normalized_monthly_per_seat": null
+        },
+        {
+          "plan_name": "Scale",
+          "price": 0.02,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "usage",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Airtable Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "Real-time Collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Gantt charts",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Dashboards",
+            "category": "Analytics & Reporting",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Webhooks",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI summary",
+            "category": "AI Features",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "On-prem deployment",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Gantt charts": "supported",
+        "Dashboards": "partial",
+        "Webhooks": "supported",
+        "AI summary": "supported",
+        "Offline mode": "supported",
+        "On-prem deployment": "unknown"
+      }
+    },
+    {
+      "id": "case-14",
+      "product": "Monday",
+      "pricing_markdown": "# Monday Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Personal",
+            "price": 5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Professional",
+            "price": 96,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Business",
+            "price": 240,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "one_time",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Personal",
+          "price": 5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 5
+        },
+        {
+          "plan_name": "Professional",
+          "price": 96,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 8.0
+        },
+        {
+          "plan_name": "Business",
+          "price": 240,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 20.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "one_time",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Monday Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Comments",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases",
+            "category": "Databases & Structured Data",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automations",
+            "category": "Automation & Workflows",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Templates",
+            "category": "Templates & Marketplace",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Security center",
+            "category": "Permissions & Security",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Comments": "supported",
+        "Databases": "partial",
+        "Automations": "supported",
+        "Templates": "supported",
+        "Security center": "supported",
+        "API access": "partial",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-15",
+      "product": "Basecamp",
+      "pricing_markdown": "# Basecamp Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Lite",
+            "price": 3.75,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 90,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Ultra",
+            "price": 180,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Lite",
+          "price": 3.75,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 3.75
+        },
+        {
+          "plan_name": "Pro",
+          "price": 90,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 7.5
+        },
+        {
+          "plan_name": "Ultra",
+          "price": 180,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.0
+        }
+      ],
+      "feature_markdown": "# Basecamp Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Wiki pages",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Workflows",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile sync",
+            "category": "Platform, Mobile & Offline",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Reporting",
+            "category": "Analytics & Reporting",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI features",
+            "category": "AI Features",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Wiki pages": "supported",
+        "Search": "supported",
+        "Workflows": "partial",
+        "Mobile sync": "partial",
+        "Reporting": "supported",
+        "AI features": "unknown",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-16",
+      "product": "Wrike",
+      "pricing_markdown": "# Wrike Pricing\nFree: $0 per user / month\nPro: $10 per user / month\nTeam: $120 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Free",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": "10 users",
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 10,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Team",
+            "price": 120,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "custom",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Free",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Pro",
+          "price": 10,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10
+        },
+        {
+          "plan_name": "Team",
+          "price": 120,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 10.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "custom",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Wrike Features\nReal-time collaboration, Databases & views, Automation, API access, SSO/SAML, AI assistant, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "Real-time Collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases & views",
+            "category": "Databases & Structured Data",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automation",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "SSO/SAML",
+            "category": "Permissions & Security",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI assistant",
+            "category": "AI Features",
+            "status": "unsupported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Databases & views": "supported",
+        "Automation": "partial",
+        "API access": "supported",
+        "SSO/SAML": "partial",
+        "AI assistant": "unsupported",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-17",
+      "product": "Smartsheet",
+      "pricing_markdown": "# Smartsheet Pricing\nBasic: $6.5 per user / month\nStandard: $15.99 per user / month\nPremium: $199.99 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Basic",
+            "price": 6.5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Standard",
+            "price": 15.99,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Premium",
+            "price": 199.99,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Basic",
+          "price": 6.5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 6.5
+        },
+        {
+          "plan_name": "Standard",
+          "price": 15.99,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.99
+        },
+        {
+          "plan_name": "Premium",
+          "price": 199.99,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 16.67
+        }
+      ],
+      "feature_markdown": "# Smartsheet Features\nDocs & wiki, Task boards, Search, Marketplace, Mobile app, Audit log, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Docs & wiki",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Task boards",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Marketplace",
+            "category": "Templates & Marketplace",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile app",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Audit log",
+            "category": "Permissions & Security",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Docs & wiki": "supported",
+        "Task boards": "supported",
+        "Search": "supported",
+        "Marketplace": "partial",
+        "Mobile app": "supported",
+        "Audit log": "unknown",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-18",
+      "product": "Evernote",
+      "pricing_markdown": "# Evernote Pricing\nStarter: $0 per user / month\nGrowth: $49 per user / month\nScale: $0.02 per user / month",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Starter",
+            "price": 0,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Growth",
+            "price": 49,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "flat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Scale",
+            "price": 0.02,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "usage",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Starter",
+          "price": 0,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 0
+        },
+        {
+          "plan_name": "Growth",
+          "price": 49,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "flat",
+          "normalized_monthly_per_seat": null
+        },
+        {
+          "plan_name": "Scale",
+          "price": 0.02,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "usage",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Evernote Features\nReal-time collaboration, Gantt charts, Dashboards, Webhooks, AI summary, Offline mode, On-prem deployment",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Real-time collaboration",
+            "category": "Real-time Collaboration",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Gantt charts",
+            "category": "Task & Project Management",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Dashboards",
+            "category": "Analytics & Reporting",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Webhooks",
+            "category": "Integrations & API",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI summary",
+            "category": "AI Features",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "On-prem deployment",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Real-time collaboration": "supported",
+        "Gantt charts": "supported",
+        "Dashboards": "partial",
+        "Webhooks": "supported",
+        "AI summary": "supported",
+        "Offline mode": "supported",
+        "On-prem deployment": "unknown"
+      }
+    },
+    {
+      "id": "case-19",
+      "product": "Obsidian",
+      "pricing_markdown": "# Obsidian Pricing\nPersonal: $5 per user / month\nProfessional: $96 per user / year\nBusiness: $240 per user / year\nEnterprise: Contact sales",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Personal",
+            "price": 5,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Professional",
+            "price": 96,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Business",
+            "price": 240,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Enterprise",
+            "price": null,
+            "currency": "USD",
+            "billing_period": "one_time",
+            "unit": "unknown",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Personal",
+          "price": 5,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 5
+        },
+        {
+          "plan_name": "Professional",
+          "price": 96,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 8.0
+        },
+        {
+          "plan_name": "Business",
+          "price": 240,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 20.0
+        },
+        {
+          "plan_name": "Enterprise",
+          "price": null,
+          "currency": "USD",
+          "billing_period": "one_time",
+          "unit": "unknown",
+          "normalized_monthly_per_seat": null
+        }
+      ],
+      "feature_markdown": "# Obsidian Features\nComments, Databases, Automations, Templates, Security center, API access, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Comments",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Databases",
+            "category": "Databases & Structured Data",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Automations",
+            "category": "Automation & Workflows",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Templates",
+            "category": "Templates & Marketplace",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Security center",
+            "category": "Permissions & Security",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "API access",
+            "category": "Integrations & API",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Comments": "supported",
+        "Databases": "partial",
+        "Automations": "supported",
+        "Templates": "supported",
+        "Security center": "supported",
+        "API access": "partial",
+        "Offline mode": "unknown"
+      }
+    },
+    {
+      "id": "case-20",
+      "product": "Craft",
+      "pricing_markdown": "# Craft Pricing\nLite: $3.75 per user / month\nPro: $90 per user / year\nUltra: $180 per user / year",
+      "golden_pricing": {
+        "plans": [
+          {
+            "plan_name": "Lite",
+            "price": 3.75,
+            "currency": "USD",
+            "billing_period": "month",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Pro",
+            "price": 90,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": true,
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "plan_name": "Ultra",
+            "price": 180,
+            "currency": "USD",
+            "billing_period": "year",
+            "unit": "seat",
+            "limits": null,
+            "trial": null,
+            "source_ids": [
+              "S01"
+            ]
+          }
+        ],
+        "notes": ""
+      },
+      "expected_plans": [
+        {
+          "plan_name": "Lite",
+          "price": 3.75,
+          "currency": "USD",
+          "billing_period": "month",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 3.75
+        },
+        {
+          "plan_name": "Pro",
+          "price": 90,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 7.5
+        },
+        {
+          "plan_name": "Ultra",
+          "price": 180,
+          "currency": "USD",
+          "billing_period": "year",
+          "unit": "seat",
+          "normalized_monthly_per_seat": 15.0
+        }
+      ],
+      "feature_markdown": "# Craft Features\nWiki pages, Search, Workflows, Mobile sync, Reporting, AI features, Offline mode",
+      "golden_features": {
+        "features": [
+          {
+            "name": "Wiki pages",
+            "category": "Document & Content Editing",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Search",
+            "category": "Knowledge Base & Search",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Workflows",
+            "category": "Automation & Workflows",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Mobile sync",
+            "category": "Platform, Mobile & Offline",
+            "status": "partial",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Reporting",
+            "category": "Analytics & Reporting",
+            "status": "supported",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "AI features",
+            "category": "AI Features",
+            "status": "unknown",
+            "source_ids": [
+              "S01"
+            ]
+          },
+          {
+            "name": "Offline mode",
+            "category": "Platform, Mobile & Offline",
+            "status": "supported",
+            "source_ids": []
+          }
+        ]
+      },
+      "expected_features": {
+        "Wiki pages": "supported",
+        "Search": "supported",
+        "Workflows": "partial",
+        "Mobile sync": "partial",
+        "Reporting": "supported",
+        "AI features": "unknown",
+        "Offline mode": "unknown"
+      }
+    }
+  ]
+}

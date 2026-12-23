@@ -1,0 +1,68 @@
+# 单机 Docker Compose 演示环境（设计文档 §13 / Q-12）
+# 使用：docker compose up --build
+# 需在项目根目录提供 .env（或导出环境变量）：DEEPSEEK_API_KEY / TAVILY_API_KEY / FIRECRAWL_API_KEY / IP_HASH_SALT 等。
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment: &backend_env
+      APP_ENV: production
+      DATABASE_URL: postgresql+asyncpg://app:app@postgres:5432/app
+      IP_HASH_SALT: ${IP_HASH_SALT:-change-me-in-production}
+      COOKIE_SECURE: "false"
+      WORKER_MODE: process
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      LLM_MODEL_DEFAULT: ${LLM_MODEL_DEFAULT:-deepseek-flash}
+      LLM_MODEL_SYNTHESIS: ${LLM_MODEL_SYNTHESIS:-deepseek-flash}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:-}
+      X_BEARER_TOKEN: ${X_BEARER_TOKEN:-}
+      MAX_JOB_COST_USD: ${MAX_JOB_COST_USD:-0.50}
+      RATE_LIMIT_DAILY_PER_IP: ${RATE_LIMIT_DAILY_PER_IP:-3}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  worker:
+    build: ./backend
+    command: ["sh", "-c", "python -m app.worker_main"]
+    environment: *backend_env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

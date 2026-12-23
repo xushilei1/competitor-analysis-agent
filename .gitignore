@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+backend/.venv/
+
+# Local data & secrets
+data/*.db
+data/*.db-*
+.env
+backend/.env
+frontend/.env*.local
+
+# Runtime logs / backups
+logs/
+backend/logs/
+frontend/logs/
+backups/
+
+# Local agent tooling / skills
+.claude/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
