@@ -28,7 +28,7 @@ from app.tools.search_web import SearchWebInput, SearchWebTool
 
 logger = get_logger("app.tools.fetch_reviews")
 
-ADAPTER_VERSION = "v4"
+ADAPTER_VERSION = "v5"
 SUPPORTED_PLATFORMS = ("g2", "capterra", "trustpilot", "producthunt", "app_store")
 PLATFORM_DOMAINS = {
     "g2": "g2.com",
@@ -87,7 +87,22 @@ def _segment_after(path: str, marker: str) -> str | None:
 _NOISE_SUBPATHS = ("/competitors", "/alternatives", "/compare", "/vs/", "/integrations", "/reviews-of")
 
 
-def url_matches_platform(platform: str, url: str, product_name: str) -> bool:
+def _website_label(website: str | None) -> str | None:
+    if not website:
+        return None
+    try:
+        host = (urlsplit(website).hostname or "").lower()
+    except ValueError:
+        return None
+    if host.startswith("www."):
+        host = host[4:]
+    label = host.split(".", 1)[0]
+    return label if len(label) >= 3 else None
+
+
+def url_matches_platform(
+    platform: str, url: str, product_name: str, website: str | None = None
+) -> bool:
     """过滤明显不是该产品评论页的命中（分类页、对比文章、其他产品/插件页等）。"""
     try:
         parts = urlsplit(url)
@@ -137,7 +152,20 @@ def url_matches_platform(platform: str, url: str, product_name: str) -> bool:
     if platform == "trustpilot":
         if not (host == "trustpilot.com" or host.endswith(".trustpilot.com")):
             return False
-        return "/review/" in path
+        segment = _segment_after(path, "/review/")
+        if not segment:
+            return False
+        # /review/<domain>：域名需匹配产品名（notion.so）或产品官网主域（atlassian.com）
+        candidates = list(tokens)
+        website_label = _website_label(website)
+        if website_label:
+            candidates.append(website_label)
+        return any(
+            segment == token
+            or segment.startswith(token + ".")
+            or segment.startswith(token + "-")
+            for token in candidates
+        )
     if platform == "producthunt":
         if not (host == "producthunt.com" or host.endswith(".producthunt.com")):
             return False
@@ -288,7 +316,9 @@ class FetchReviewsTool(ToolDef[FetchReviewsInput, FetchReviewsOutput]):
     ) -> ReviewCollection:
         if platform == "app_store":
             return await self._collect_app_store(ctx, params.product_name)
-        return await self._collect_search_platform(ctx, platform, params.product_name)
+        return await self._collect_search_platform(
+            ctx, platform, params.product_name, params.website
+        )
 
     async def _try_direct_g2(
         self, ctx: ToolContext, product_name: str
@@ -324,7 +354,11 @@ class FetchReviewsTool(ToolDef[FetchReviewsInput, FetchReviewsOutput]):
         )
 
     async def _collect_search_platform(
-        self, ctx: ToolContext, platform: str, product_name: str
+        self,
+        ctx: ToolContext,
+        platform: str,
+        product_name: str,
+        website: str | None = None,
     ) -> ReviewCollection:
         domain = PLATFORM_DOMAINS[platform]
         now = datetime.now(timezone.utc)
@@ -348,12 +382,12 @@ class FetchReviewsTool(ToolDef[FetchReviewsInput, FetchReviewsOutput]):
                 search_error = search.error.code if search.error else "SOURCE_UNAVAILABLE"
                 continue
             hits = list(search.data.hits)
-            if any(url_matches_platform(platform, h.url, product_name) for h in hits):
+            if any(url_matches_platform(platform, h.url, product_name, website) for h in hits):
                 break
         if not hits and search_error is not None:
             return self._unavailable(platform, search_error)
         valid_hits = [
-            h for h in hits if url_matches_platform(platform, h.url, product_name)
+            h for h in hits if url_matches_platform(platform, h.url, product_name, website)
         ]
         if valid_hits:
             # 优先选择明确的评论页（含 /reviews 或 /review/），其次才是产品讨论/概览页

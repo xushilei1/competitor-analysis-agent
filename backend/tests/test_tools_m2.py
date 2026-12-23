@@ -70,6 +70,23 @@ def test_url_matches_platform_filters_wrong_pages(
     assert url_matches_platform(platform, url, product) is expected
 
 
+def test_trustpilot_url_matches_product_or_website_domain() -> None:
+    from app.tools.fetch_reviews import url_matches_platform
+
+    assert url_matches_platform(
+        "trustpilot", "https://www.trustpilot.com/review/notion.so", "Notion", "https://www.notion.com"
+    ) is True
+    assert url_matches_platform(
+        "trustpilot",
+        "https://www.trustpilot.com/review/atlassian.com",
+        "Confluence",
+        "https://www.atlassian.com/software/confluence",
+    ) is True
+    assert url_matches_platform(
+        "trustpilot", "https://www.trustpilot.com/review/electropc.uk", "Obsidian", "https://obsidian.md"
+    ) is False
+
+
 def test_parse_rating_and_count() -> None:
     assert parse_rating_and_count("Rated 4.5 out of 5 based on 1,234 reviews") == (4.5, 1234)
     assert parse_rating_and_count("4.8/5 · 230 ratings") == (4.8, 230)
