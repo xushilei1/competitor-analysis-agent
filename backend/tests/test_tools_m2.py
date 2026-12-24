@@ -60,6 +60,11 @@ def public_dns(monkeypatch):
         ("trustpilot", "https://www.trustpilot.com/categories/software", "Notion", False),
         ("producthunt", "https://www.producthunt.com/products/coda/reviews", "Coda", True),
         ("producthunt", "https://www.producthunt.com/products/other-tool", "Coda", False),
+        # 长描述性产品名中的通用词（ultimate 等）不应命中其他产品
+        ("capterra", "https://www.capterra.com/p/10017409/Ultimate-Auction-Pro", "Kiehl's Ultimate Strength Hand Salve", False),
+        ("g2", "https://www.g2.com/products/ultimate-auction-pro/reviews", "Kiehl's Ultimate Strength Hand Salve", False),
+        # 纯中文名且无官网标识：不能因无 ASCII token 就放行任意页面
+        ("g2", "https://www.g2.com/products/anything/reviews", "护手霜", False),
     ],
 )
 def test_url_matches_platform_filters_wrong_pages(
@@ -85,6 +90,121 @@ def test_trustpilot_url_matches_product_or_website_domain() -> None:
     assert url_matches_platform(
         "trustpilot", "https://www.trustpilot.com/review/electropc.uk", "Obsidian", "https://obsidian.md"
     ) is False
+
+
+def test_url_matches_platform_cjk_falls_back_to_website_label() -> None:
+    from app.tools.fetch_reviews import url_matches_platform
+
+    assert (
+        url_matches_platform(
+            "g2", "https://www.g2.com/products/feishu/reviews", "飞书", "https://www.feishu.cn"
+        )
+        is True
+    )
+    assert (
+        url_matches_platform(
+            "g2", "https://www.g2.com/products/other/reviews", "飞书", "https://www.feishu.cn"
+        )
+        is False
+    )
+
+
+def test_app_matches_product_filters_unrelated_itunes_results() -> None:
+    from app.tools.fetch_reviews import app_matches_product
+
+    assert (
+        app_matches_product(
+            {"trackName": "Health Is in Your Hands"},
+            "Kiehl's Ultimate Strength Hand Salve",
+            "https://www.kiehls.com/body",
+        )
+        is False
+    )
+    assert (
+        app_matches_product(
+            {"trackName": "Kiehl's"},
+            "Kiehl's Ultimate Strength Hand Salve",
+            "https://www.kiehls.com/body",
+        )
+        is True
+    )
+    assert app_matches_product({"trackName": "Notion – Notes, Tasks, Wikis"}, "Notion") is True
+    assert app_matches_product({"trackName": "飞书"}, "飞书") is True
+    assert app_matches_product({"trackName": "无关应用"}, "飞书") is False
+
+
+@respx.mock
+async def test_fetch_reviews_app_store_skips_unrelated_app(
+    settings: Settings, public_dns
+) -> None:
+    respx.get("https://itunes.apple.com/search").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "results": [
+                    {
+                        "trackId": 111,
+                        "trackName": "Health Is in Your Hands",
+                        "trackViewUrl": "https://apps.apple.com/app/id111",
+                        "averageUserRating": 4.9,
+                        "userRatingCount": 500,
+                    },
+                    {
+                        "trackId": 999001,
+                        "trackName": "Acme Mobile",
+                        "trackViewUrl": "https://apps.apple.com/app/id999001",
+                        "averageUserRating": 4.7,
+                        "userRatingCount": 88,
+                    },
+                ]
+            },
+        )
+    )
+    rss = respx.get(
+        "https://itunes.apple.com/rss/customerreviews/id=999001/sortBy=mostRecent/json"
+    ).mock(return_value=httpx.Response(200, json={"feed": {"entry": [{"title": {"label": "icon"}}]}}))
+
+    result = await FetchReviewsTool(settings).run(
+        ToolContext(),
+        FetchReviewsInput(product_name="Acme", website="https://www.acme.com", platforms=["app_store"]),
+    )
+    assert result.ok and result.data is not None
+    collection = result.data.collections[0]
+    assert collection.status == "ok"
+    assert collection.url == "https://apps.apple.com/app/id999001"
+    assert collection.rating == 4.7
+    assert rss.call_count == 1
+
+
+@respx.mock
+async def test_fetch_reviews_app_store_all_unrelated_is_no_data(
+    settings: Settings, public_dns
+) -> None:
+    respx.get("https://itunes.apple.com/search").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "results": [
+                    {
+                        "trackId": 111,
+                        "trackName": "Health Is in Your Hands",
+                        "trackViewUrl": "https://apps.apple.com/app/id111",
+                    }
+                ]
+            },
+        )
+    )
+    result = await FetchReviewsTool(settings).run(
+        ToolContext(),
+        FetchReviewsInput(
+            product_name="Kiehl's Ultimate Strength Hand Salve",
+            website="https://www.kiehls.com/body",
+            platforms=["app_store"],
+        ),
+    )
+    assert result.ok and result.data is not None
+    assert result.data.collections[0].status == "no_data"
+    assert result.data.collections[0].url is None
 
 
 def test_parse_rating_and_count() -> None:

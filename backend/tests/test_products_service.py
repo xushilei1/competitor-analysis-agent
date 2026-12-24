@@ -27,6 +27,14 @@ def _service(settings: Settings, payload: dict) -> ProductService:
     return ProductService(settings, llm, build_default_registry(settings))
 
 
+def _service_with(
+    settings: Settings, responses: list[LLMResponse | Exception]
+) -> tuple[ProductService, FakeProvider]:
+    provider = FakeProvider(responses)
+    llm = LLMService(settings, provider)  # type: ignore[arg-type]
+    return ProductService(settings, llm, build_default_registry(settings)), provider
+
+
 async def test_resolve_single_confident_candidate(settings: Settings) -> None:
     service = _service(
         settings,
@@ -115,6 +123,163 @@ async def test_discover_filters_main_product_and_duplicates(settings: Settings) 
         {"name": "Notion", "website_url": "https://www.notion.so", "category": "协作"}
     )
     assert [c.name for c in candidates] == ["Coda", "ClickUp"]
+
+
+async def test_resolve_translates_chinese_query_to_english(settings: Settings) -> None:
+    feishu = {
+        "candidates": [
+            {
+                "name": "Feishu",
+                "website_url": "https://www.feishu.cn",
+                "category": "协作办公",
+                "one_liner": "一站式协作平台",
+                "confidence": 0.95,
+            }
+        ]
+    }
+    service, provider = _service_with(
+        settings,
+        [
+            LLMResponse(
+                content=json.dumps({"english_name": "Feishu", "aliases": ["Lark"]})
+            ),
+            LLMResponse(content=json.dumps(feishu)),
+        ],
+    )
+    result = await service.resolve("飞书")
+    assert result.translated_query == "Feishu"
+    assert [c.name for c in result.candidates] == ["Feishu"]
+    assert len(provider.calls) == 2
+    # 翻译调用使用独立 purpose 的提示词；识别调用同时带上中英文名称与别名
+    assert "产品名称翻译助手" in provider.calls[0]["messages"][0]["content"]
+    resolve_user = provider.calls[1]["messages"][1]["content"]
+    assert "飞书" in resolve_user
+    assert "Feishu" in resolve_user
+    assert "Lark" in resolve_user
+
+
+async def test_resolve_skips_translation_for_english_query(settings: Settings) -> None:
+    service, provider = _service_with(
+        settings,
+        [
+            LLMResponse(
+                content=json.dumps(
+                    {
+                        "candidates": [
+                            {"name": "Notion", "website_url": "https://www.notion.so", "confidence": 0.95}
+                        ]
+                    }
+                )
+            )
+        ],
+    )
+    result = await service.resolve("Notion")
+    assert result.translated_query is None
+    assert len(provider.calls) == 1
+
+
+async def test_resolve_skips_translation_for_chinese_with_url(settings: Settings) -> None:
+    service, provider = _service_with(
+        settings,
+        [
+            LLMResponse(
+                content=json.dumps(
+                    {
+                        "candidates": [
+                            {"name": "Feishu", "website_url": "https://www.feishu.cn", "confidence": 0.95}
+                        ]
+                    }
+                )
+            )
+        ],
+    )
+    result = await service.resolve("飞书 https://www.feishu.cn")
+    assert result.translated_query is None
+    assert len(provider.calls) == 1
+
+
+async def test_resolve_chinese_retries_original_query_when_english_not_identified(
+    settings: Settings,
+) -> None:
+    feishu = {
+        "candidates": [
+            {"name": "Feishu", "website_url": "https://www.feishu.cn", "confidence": 0.9}
+        ]
+    }
+    service, provider = _service_with(
+        settings,
+        [
+            LLMResponse(content=json.dumps({"english_name": "Feishu", "aliases": []})),
+            LLMResponse(content=json.dumps({"candidates": []})),
+            LLMResponse(content=json.dumps(feishu)),
+        ],
+    )
+    result = await service.resolve("飞书")
+    assert [c.name for c in result.candidates] == ["Feishu"]
+    assert len(provider.calls) == 3
+    assert "英文名称" not in provider.calls[2]["messages"][1]["content"]
+
+
+async def test_resolve_translation_failure_falls_back_to_original_query(
+    settings: Settings,
+) -> None:
+    from app.llm.providers.deepseek import LLMError
+
+    feishu = {
+        "candidates": [
+            {"name": "Feishu", "website_url": "https://www.feishu.cn", "confidence": 0.9}
+        ]
+    }
+    service, provider = _service_with(
+        settings,
+        [
+            LLMError("LLM_TIMEOUT", "timeout"),
+            LLMResponse(content=json.dumps(feishu)),
+        ],
+    )
+    result = await service.resolve("飞书")
+    assert result.translated_query is None
+    assert [c.name for c in result.candidates] == ["Feishu"]
+    assert len(provider.calls) == 2
+
+
+async def test_resolve_truncates_overlong_candidate_fields(settings: Settings) -> None:
+    service = _service(
+        settings,
+        {
+            "candidates": [
+                {
+                    "name": "N" * 120,
+                    "website_url": "https://long.example",
+                    "category": "C" * 150,
+                    "one_liner": "O" * 400,
+                    "confidence": 0.9,
+                }
+            ]
+        },
+    )
+    result = await service.resolve("LongProduct")
+    candidate = result.candidates[0]
+    assert len(candidate.name) == 80
+    assert len(candidate.category) == 100
+    assert len(candidate.one_liner) == 300
+
+
+async def test_discover_truncates_overlong_competitor_name(settings: Settings) -> None:
+    service = _service(
+        settings,
+        {
+            "candidates": [
+                {
+                    "name": "C" * 120,
+                    "website_url": "https://competitor.example",
+                    "reason": "同类",
+                }
+            ]
+        },
+    )
+    candidates = await service.discover({"name": "LongProduct", "website_url": "https://long.example"})
+    assert len(candidates[0].name) == 80
 
 
 async def test_resolve_maps_provider_error_to_upstream_unavailable(settings: Settings) -> None:

@@ -12,6 +12,7 @@ from sqlalchemy import select
 from app.config import Settings
 from app.db import create_engine_and_sessionmaker
 from app.llm.client import LLMService
+from app.llm.prompts import PROMPT_VERSION
 from app.llm.providers.deepseek import LLMResponse
 from app.models import (
     AnalysisJob,
@@ -166,7 +167,7 @@ async def test_pipeline_success_end_to_end(app, settings: Settings) -> None:
                 )
             )
             assert len(records) == 8  # 2 个 scope × 4 个字段组
-            assert all(r.status == "ok" and r.prompt_version == "v3" for r in records)
+            assert all(r.status == "ok" and r.prompt_version == PROMPT_VERSION for r in records)
             for record in records:
                 if record.field_group == "pricing":
                     for plan in record.payload_json["plans"]:

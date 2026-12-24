@@ -124,9 +124,18 @@ def register_exception_handlers(app: FastAPI) -> None:
             {"loc": list(err.get("loc", [])), "msg": str(err.get("msg", ""))}
             for err in exc.errors()
         ]
+        message = "请求参数校验失败"
+        if errors:
+            parts = []
+            for err in errors[:3]:
+                loc = ".".join(
+                    str(part) for part in err["loc"] if part not in ("body", "query", "path")
+                )
+                parts.append(f"{loc}: {err['msg']}" if loc else err["msg"])
+            message = f"请求参数校验失败：{'；'.join(parts)}"
         return error_response(
             ErrorCode.VALIDATION_FAILED,
-            "请求参数校验失败",
+            message,
             status_code=422,
             details={"errors": errors},
         )

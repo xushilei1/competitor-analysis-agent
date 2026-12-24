@@ -102,6 +102,8 @@ specs/                      # 需求与设计文档
 | GET | `/api/v1/reports/{access_token}/export` | 导出 `?format=md\|pdf\|json`；JSON 带 `schema_version`，内容含来源 URL 与抓取时间 |
 | POST | `/api/v1/reports/{access_token}/language` | 报告语言切换 `{language: zh\|en}`（不重新采集；带管理凭证时持久化，否则仅返回译文） |
 
+产品识别支持中文输入：`POST /api/v1/products/resolve` 检测到查询包含中文且不含 URL 时，先调用模型将产品名转换为英文（附带常见英文别名，如“飞书”→`Feishu`/`Lark`），再带着中英文名称检索官网；响应新增 `translated_query` 字段（未翻译时为 `null`），前端确认页会提示转换结果。翻译失败时自动回退原输入；英文名未识别到结果时用原始输入重试一次。输入为品类名（如“护手霜”）时，返回该品类下 3–5 个常见具体品牌/产品候选，由用户从中选择。
+
 任务 `options` 扩展：`language`、`force_refresh`、`disabled_dimensions`（可取消勾选 positioning/features/reviews/social/swot/opportunities）、`custom_dimensions`（最多 3 个：name/description/fields）、`extra_urls`（最多 10 个：scope_key + url）。
 
 任务创建受限流约束：同一匿名会话并发任务 ≤ 2（`ERR_JOB_LIMIT_REACHED`），同一 IP 每日 ≤ `RATE_LIMIT_DAILY_PER_IP`（默认 3，`ERR_DAILY_LIMIT_REACHED`）。`GET /jobs/{job_token}` 完成后返回 `report_access_token`、`manage_token`（仅创建浏览器保存于 `localStorage["ca:manage:{report_id}"]`）与 `report_id`。
@@ -205,7 +207,7 @@ cd backend
   - **X**：需 `X_BEARER_TOKEN`（为空时 X 平台 `unavailable(NO_TOKEN)`）。
   - **SSRF 防护 DNS 兜底**：本机 DNS 被污染/异常（解析到保留地址）时，改用 DNS-over-HTTPS（Cloudflare/Google）复核；仅当 DoH 结果全部为公网地址才放行，否则仍拒绝。
   - **告警降噪**：`source_success_rate_low` 不计入结构性不可用（`no_data` 与 `NO_TOKEN`），避免未配置的平台长期误报；覆盖情况仍完整体现在报告“数据覆盖”与 `/metrics`。
-  - **评论页过滤**：`fetch_reviews` 校验来源页确属该产品（G2 `/products/<产品>` 排除分类/对比/AI 页，Capterra `/p/`、Trustpilot `/review/`、Product Hunt `/products/`），优先 `/reviews` 页；Firecrawl 全局并发 2 + 平台并发 2 降低 429。
+  - **评论页过滤**：`fetch_reviews` 校验来源页确属该产品（G2 `/products/<产品>` 排除分类/对比/AI 页，Capterra `/p/`、Trustpilot `/review/`、Product Hunt `/products/`），优先 `/reviews` 页；slug 须以归一化产品名整体前缀匹配（避免长产品名里的 `ultimate`、`hand` 等通用词误命中其他产品），纯中文名回退用官网域名标识；App Store 的 iTunes 模糊搜索结果须与产品名/官网标识匹配，否则按 `no_data` 处理；Firecrawl 全局并发 2 + 平台并发 2 降低 429。
   - **定价页发现**：官网 URL 带产品路径（如 `/software/confluence`）时优先尝试 `<产品路径>/pricing`，并降权本地化/许可类页面。
 - 成本为估算值（未计上下文缓存折扣），模型 token 与估算成本同时写入结构化日志；参数已定稿：**Q-5** 单报告上限 `MAX_JOB_COST_USD=0.50`、LLM 估算单价 0.27/1.10；**Q-9** 单 IP 每日 3 份、暂不接入 CAPTCHA、不设全站每日上限。
 - Docker Compose / Dockerfile 已提供，但当前开发机未安装 Docker，未能实际 `docker compose up` 构建验证；Playwright 真实浏览器 E2E 未在本机执行（浏览器内核未安装），前端交互由构建/类型检查与后端 API 测试覆盖。

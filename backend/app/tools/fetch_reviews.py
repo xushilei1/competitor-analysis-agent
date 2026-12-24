@@ -28,7 +28,7 @@ from app.tools.search_web import SearchWebInput, SearchWebTool
 
 logger = get_logger("app.tools.fetch_reviews")
 
-ADAPTER_VERSION = "v5"
+ADAPTER_VERSION = "v6"
 SUPPORTED_PLATFORMS = ("g2", "capterra", "trustpilot", "producthunt", "app_store")
 PLATFORM_DOMAINS = {
     "g2": "g2.com",
@@ -63,16 +63,33 @@ def _slug_tokens(name: str) -> list[str]:
     return [token for token in slug.split("-") if len(token) >= 3]
 
 
-def _segment_matches_product(slug_segment: str, tokens: list[str]) -> bool:
-    """产品 slug 段必须以词边界匹配产品名（coda 不匹配 codacy，notion 不匹配 notionapps）。"""
-    if not tokens:
-        return True
-    for token in tokens:
-        if slug_segment == token:
-            return True
-        if slug_segment.startswith(token + "-") or slug_segment.startswith(token + "_"):
-            return True
-    return False
+_DOMAIN_SUFFIX_RE = re.compile(r"\.(com|io|ai|app|co|net|org|so|dev|cn|uk|us)$", re.IGNORECASE)
+_POSSESSIVE_RE = re.compile(r"['’]s\b", re.IGNORECASE)
+
+
+def _product_slug_key(product_name: str, website: str | None = None) -> str:
+    """产品名归一化为 slug 前缀键（去掉所有格与 .com 等域名后缀）；无 ASCII 名称时退回官网标识。"""
+    text = _POSSESSIVE_RE.sub("", product_name.strip())
+    text = _DOMAIN_SUFFIX_RE.sub("", text)
+    key = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    if key:
+        return key
+    label = _website_label(website)
+    if not label:
+        return ""
+    return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+
+
+def _segment_matches_product(slug_segment: str, key: str) -> bool:
+    """slug 段必须以前缀方式完整匹配归一化产品名，避免通用词（ultimate/hand 等）误命中其他产品。"""
+    if not key:
+        return False
+    segment = re.sub(r"[^a-z0-9]+", "-", slug_segment.lower()).strip("-")
+    return (
+        segment == key
+        or segment.startswith(key + "-")
+        or segment.startswith(key + "_")
+    )
 
 
 def _segment_after(path: str, marker: str) -> str | None:
@@ -111,6 +128,7 @@ def url_matches_platform(
     host = (parts.hostname or "").lower()
     path = (parts.path or "").lower()
     tokens = _slug_tokens(product_name)
+    key = _product_slug_key(product_name, website)
 
     if platform == "g2":
         if not (host == "g2.com" or host.endswith(".g2.com")):
@@ -127,7 +145,7 @@ def url_matches_platform(
                 break
         if not segment:
             return False
-        return _segment_matches_product(segment, tokens)
+        return _segment_matches_product(segment, key)
     if platform == "capterra":
         if not (host == "capterra.com" or host.endswith(".capterra.com")):
             return False
@@ -148,7 +166,7 @@ def url_matches_platform(
             return False
         if not segment:
             return False
-        return _segment_matches_product(segment, tokens)
+        return _segment_matches_product(segment, key)
     if platform == "trustpilot":
         if not (host == "trustpilot.com" or host.endswith(".trustpilot.com")):
             return False
@@ -174,11 +192,32 @@ def url_matches_platform(
         segment = _segment_after(path, "/products/")
         if not segment:
             return False
-        return _segment_matches_product(segment, tokens)
+        return _segment_matches_product(segment, key)
     return False
 
 
 _RATING_RE = re.compile(r"(\d(?:\.\d)?)\s*(?:out of\s*5|/\s*5|stars?\b)", re.IGNORECASE)
+_CJK_RUN_RE = re.compile(r"[㐀-䶿一-鿿豈-﫿]{2,}")
+_APP_STOPWORDS = frozenset({"the", "for", "and", "app", "apps", "mobile", "software", "inc", "ltd", "llc", "com"})
+
+
+def app_matches_product(
+    app: dict[str, Any], product_name: str, website: str | None = None
+) -> bool:
+    """iTunes 搜索结果必须与产品名或官网标识匹配，避免采信无关应用。"""
+    name_text = " ".join(
+        str(app.get(key) or "")
+        for key in ("trackName", "trackCensoredName", "trackViewUrl")
+    )
+    app_tokens = set(re.findall(r"[a-z0-9]+", name_text.lower()))
+    tokens = [t for t in _slug_tokens(product_name) if t not in _APP_STOPWORDS]
+    label = _website_label(website)
+    anchors = ([tokens[0]] if tokens else []) + ([label] if label else [])
+    if anchors:
+        return any(anchor in app_tokens for anchor in anchors)
+    # 纯中文产品名（无 ASCII token、无官网标识）：要求中文品牌片段出现在应用名中
+    return any(fragment in name_text for fragment in _CJK_RUN_RE.findall(product_name))
+
 _COUNT_RE = re.compile(r"([\d,]{2,})\s*(?:reviews|ratings|global ratings)", re.IGNORECASE)
 
 
@@ -315,7 +354,7 @@ class FetchReviewsTool(ToolDef[FetchReviewsInput, FetchReviewsOutput]):
         self, ctx: ToolContext, platform: str, params: FetchReviewsInput
     ) -> ReviewCollection:
         if platform == "app_store":
-            return await self._collect_app_store(ctx, params.product_name)
+            return await self._collect_app_store(ctx, params.product_name, params.website)
         return await self._collect_search_platform(
             ctx, platform, params.product_name, params.website
         )
@@ -434,7 +473,9 @@ class FetchReviewsTool(ToolDef[FetchReviewsInput, FetchReviewsOutput]):
             fetched_at=page.data.fetched_at,
         )
 
-    async def _collect_app_store(self, ctx: ToolContext, product_name: str) -> ReviewCollection:
+    async def _collect_app_store(
+        self, ctx: ToolContext, product_name: str, website: str | None = None
+    ) -> ReviewCollection:
         now = datetime.now(timezone.utc)
         try:
             async with http_client(ctx) as client:
@@ -442,7 +483,7 @@ class FetchReviewsTool(ToolDef[FetchReviewsInput, FetchReviewsOutput]):
                     client,
                     ITUNES_SEARCH_URL,
                     ctx=ctx,
-                    params={"term": product_name, "entity": "software", "limit": 3},
+                    params={"term": product_name, "entity": "software", "limit": 5},
                     timeout_s=self.timeout_s,
                     max_attempts=2,
                 )
@@ -452,7 +493,23 @@ class FetchReviewsTool(ToolDef[FetchReviewsInput, FetchReviewsOutput]):
         results = search_payload.get("results") if isinstance(search_payload, dict) else None
         if not results:
             return ReviewCollection(platform="app_store", status="no_data", fetched_at=now)
-        app = results[0]
+        app = next(
+            (
+                item
+                for item in results
+                if isinstance(item, dict)
+                and app_matches_product(item, product_name, website)
+            ),
+            None,
+        )
+        if app is None:
+            # iTunes 模糊搜索会返回同名/无关应用（如搜护手霜返回健康类 App），不相关则不采信
+            logger.info(
+                "app_store_no_relevant_result",
+                product_name=product_name,
+                result_titles=[str(i.get("trackName") or "") for i in results if isinstance(i, dict)],
+            )
+            return ReviewCollection(platform="app_store", status="no_data", fetched_at=now)
         track_id = app.get("trackId")
         title = str(app.get("trackName") or "")
         url = str(app.get("trackViewUrl") or "") or None

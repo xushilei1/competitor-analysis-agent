@@ -29,4 +29,5 @@ async def resolve_product(
             for c in result.candidates
         ],
         needs_disambiguation=result.needs_disambiguation,
+        translated_query=result.translated_query,
     )

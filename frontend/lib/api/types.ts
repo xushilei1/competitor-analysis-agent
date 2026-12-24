@@ -11,6 +11,7 @@ export type ProductCandidate = {
 export type ResolveResponse = {
   candidates: ProductCandidate[];
   needs_disambiguation: boolean;
+  translated_query?: string | null;
 };
 
 export type ProductInput = {

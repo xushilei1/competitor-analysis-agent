@@ -26,6 +26,9 @@ class ResolveResponse(BaseModel):
 
     candidates: list[ProductCandidateOut]
     needs_disambiguation: bool
+    translated_query: str | None = Field(
+        default=None, description="中文输入转换后的英文产品名（未翻译时为 null）"
+    )
 
 
 class ProductInput(BaseModel):

@@ -48,6 +48,16 @@ function isHttpUrl(value: string): boolean {
   }
 }
 
+/** 只保留后端 ProductInput 契约允许的字段（候选对象还带 confidence，不能原样提交）。 */
+function toProductInput(product: ProductInput): ProductInput {
+  return {
+    name: product.name,
+    website_url: product.website_url ?? null,
+    category: product.category ?? null,
+    one_liner: product.one_liner ?? null,
+  };
+}
+
 export default function HomePage() {
   const router = useRouter();
 
@@ -60,6 +70,7 @@ export default function HomePage() {
   const [candidates, setCandidates] = useState<ProductInput[]>([]);
   const [needsDisambiguation, setNeedsDisambiguation] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number>(-1);
+  const [translatedQuery, setTranslatedQuery] = useState<string | null>(null);
 
   // Step 2: 竞品确认
   const [product, setProduct] = useState<ProductInput | null>(null);
@@ -153,12 +164,14 @@ export default function HomePage() {
       return;
     }
     setError(null);
+    setTranslatedQuery(null);
     setResolving(true);
     try {
       const result = await resolveProduct(trimmed);
       setCandidates(result.candidates);
       setNeedsDisambiguation(result.needs_disambiguation);
       setSelectedIndex(result.needs_disambiguation ? -1 : 0);
+      setTranslatedQuery(result.translated_query ?? null);
       setStep("product");
     } catch (err) {
       setError(errorMessage(err));
@@ -170,10 +183,11 @@ export default function HomePage() {
   async function handleConfirmProduct() {
     const chosen = candidates[selectedIndex];
     if (!chosen) return;
-    setProduct(chosen);
+    const clean = toProductInput(chosen);
+    setProduct(clean);
     setStep("competitors");
     setIdempotencyKey(newKey());
-    await loadCompetitors(chosen);
+    await loadCompetitors(clean);
   }
 
   async function loadCompetitors(target: ProductInput) {
@@ -256,7 +270,7 @@ export default function HomePage() {
       if (!idempotencyKey) setIdempotencyKey(key);
       const response = await createJob(
         {
-          product,
+          product: toProductInput(product),
           competitors: competitors.map((c) => ({
             name: c.name,
             website_url: c.website_url,
@@ -334,7 +348,7 @@ export default function HomePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               maxLength={80}
-              placeholder="例如：Notion 或 https://www.notion.so"
+              placeholder="例如：Notion、飞书 或 https://www.notion.so"
               className="flex-1 rounded-md border border-gray-300 px-3 py-2 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
               disabled={resolving}
               autoFocus
@@ -360,6 +374,14 @@ export default function HomePage() {
           <h2 id="product-heading" className="mb-3 text-lg font-medium">
             第 2 步：确认识别结果
           </h2>
+          {translatedQuery && (
+            <p
+              className="mb-3 rounded-md border border-blue-200 bg-blue-50 px-4 py-2 text-sm text-blue-800"
+              role="status"
+            >
+              检测到中文输入，已转换为英文「{translatedQuery}」进行识别。
+            </p>
+          )}
           {needsDisambiguation ? (
             <p className="mb-3 text-sm text-gray-600">
               存在多个可能的产品，请选择你要分析的那一个：

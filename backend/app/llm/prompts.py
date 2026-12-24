@@ -6,7 +6,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v5"
 
 _DIR = Path(__file__).resolve().parent
 _PROMPTS_DIR = _DIR / "prompts"

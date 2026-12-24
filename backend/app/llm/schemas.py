@@ -9,6 +9,13 @@ from pydantic import BaseModel, ConfigDict, Field
 # ---- resolve_product -------------------------------------------------------
 
 
+class ProductQueryTranslation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    english_name: str = ""
+    aliases: list[str] = Field(default_factory=list)
+
+
 class ProductCandidate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
